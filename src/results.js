@@ -1,0 +1,260 @@
+/* Written by tools/bench.js. Do not edit by hand. */
+var PITCH_RESULTS = {
+ "pitches": 24,
+ "layout": {
+  "0": {
+   "found": 111,
+   "defects": 504,
+   "falseAlarms": 6.67,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 22.02
+  },
+  "1": {
+   "found": 502,
+   "defects": 504,
+   "falseAlarms": 6.96,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 99.6
+  },
+  "2": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 100
+  },
+  "4": {
+   "found": 501,
+   "defects": 504,
+   "falseAlarms": 7.75,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 99.4
+  }
+ },
+ "daylight": {
+  "0": {
+   "found": 48,
+   "defects": 504,
+   "falseAlarms": 6.63,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 9.52
+  },
+  "1": {
+   "found": 490,
+   "defects": 504,
+   "falseAlarms": 6.96,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 97.22
+  },
+  "2": {
+   "found": 470,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 93.25
+  },
+  "4": {
+   "found": 373,
+   "defects": 504,
+   "falseAlarms": 0.79,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 74.01
+  }
+ },
+ "angle": {
+  "6": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 2.92,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 100
+  },
+  "10": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 100
+  },
+  "14": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 100
+  },
+  "20": {
+   "found": 498,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 98.81
+  },
+  "28": {
+   "found": 394,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 78.17
+  },
+  "40": {
+   "found": 261,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 3235.96,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 5.35,
+   "loam": 0,
+   "wh": 9.34,
+   "recall": 51.79
+  }
+ },
+ "full": {
+  "standard": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 11.63,
+   "bounceBefore": 2,
+   "bounceAfter": 0.01,
+   "minutes": 46.24,
+   "loam": 4.17,
+   "wh": 81.19,
+   "recall": 100
+  },
+  "noLaser": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 1729,
+   "bounceBefore": 2,
+   "bounceAfter": 1.46,
+   "minutes": 49.92,
+   "loam": 5.87,
+   "wh": 90.2,
+   "recall": 100
+  },
+  "noRoll": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 11.63,
+   "bounceBefore": 2,
+   "bounceAfter": 0.01,
+   "minutes": 24.03,
+   "loam": 4.17,
+   "wh": 51.95,
+   "recall": 100
+  },
+  "dry": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 8.13,
+   "bounceBefore": 2,
+   "bounceAfter": 0.89,
+   "minutes": 46.22,
+   "loam": 4.17,
+   "wh": 81.11,
+   "recall": 100
+  },
+  "daily": {
+   "found": 504,
+   "defects": 504,
+   "falseAlarms": 0,
+   "areaBefore": 3235.96,
+   "areaAfter": 1058.08,
+   "bounceBefore": 2,
+   "bounceAfter": 2,
+   "minutes": 14.08,
+   "loam": 2.52,
+   "wh": 29.02,
+   "recall": 100
+  }
+ }
+};
+if (typeof module === "object") module.exports = PITCH_RESULTS;

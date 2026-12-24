@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitch Curator simulator</title>
+<meta name="claude:search" content="Interactive 3D simulator of a small robot that finds and repairs cracks, bowlers' footmarks and ball dents on a cricket pitch. You start a mission, change the lights, sensitivity, soil moisture and rules, add damage by clicking, bowl test balls and compare the surface before and after. Green outfield, clay strip, control panel beside the 3D view. Also known as Groundsman-Bot.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <div class="stage" id="stage">
+    <canvas id="view" aria-label="3D view of the robot on the pitch. Drag to look around."></canvas>
+    <header><h1>Pitch Curator</h1><p id="now">Loading the pitch</p></header>
+    <div class="cams" role="group" aria-label="Camera">
+      <button data-cam="follow" aria-pressed="true">Follow</button><button data-cam="tools">Tools</button><button data-cam="pitch">Whole pitch</button><button data-cam="top">Above</button>
+      <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button>
+    </div>
+    <div class="eye" id="eye"><div id="shots"></div><p id="eyecap">Light hood camera</p></div>
+  </div>
+  <div class="bar">
+    <button id="go" class="main">Start</button>
+    <label class="speed">Speed <select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="15" selected>15×</option><option value="60">60×</option></select></label>
+    <button id="skip">Skip to result</button><button id="again">Run again</button><button id="fresh">New pitch</button>
+    <span id="clock">0:00</span><progress id="prog" max="1" value="0" aria-label="Mission progress"></progress>
+  </div>
+  <aside id="panel">
+    <section><h2>Try a setup</h2><div class="presets" id="presets"></div></section>
+    <section><h2>Surface</h2><dl id="stats"></dl></section>
+    <section><h2>Show</h2>
+      <div class="seg" id="modes"><button data-mode="eye" aria-pressed="true">Real colour</button><button data-mode="camera">Shadow map</button><button data-mode="height">Height map</button></div>
+      <p class="hint" id="modehint"></p>
+      <label class="check"><input type="checkbox" id="ghost"> See inside the robot</label></section>
+    <section><h2>Damage the pitch</h2>
+      <div class="seg" id="brush"><button data-b="crack">Crack</button><button data-b="footmark">Footmark</button><button data-b="ball">Ball mark</button></div>
+      <button id="bowl" class="wide">Bowl an over</button><p class="hint" id="bowlhint">Pick a mark, then click the pitch. Or bowl six balls and see how straight they come off.</p></section>
+    <section><h2>Settings</h2><div id="opts"></div></section>
+    <section><h2>Log</h2><ol id="log"></ol></section>
+  </aside>
+</main>
+
+<nav class="links"><a href="#film">Film</a><a href="#how">How it works</a><a href="#tests">Test results</a><a href="#build">Build it</a><a href="#limits">Limits</a><a id="repo" hidden>Code on GitHub</a></nav>
+
+<section class="band clay" id="film"><div class="in two">
+  <div><h2>One mission in about a minute</h2><p>The robot surveys the strip, fills and tamps the damage it finds, then gives the pitch a light finishing roll. Everything on screen comes from the simulator above.</p></div>
+  <video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/pitch-curator-demo.mp4"></video></div></section>
+
+<section class="band" id="how"><div class="in">
+  <h2>Low light makes shallow damage easy to see</h2>
+  <div class="two"><div><p>A camera looking straight down at clay sees colour, not depth. A lamp close to the ground changes that: a hole a few millimetres deep throws a shadow several times longer than its depth.</p>
+  <p>One lamp cannot tell a shadow from a stain. The robot flashes two facing strips in turn and divides the darkest picture by the brightest. Soil colour cancels out, so stains disappear and holes stay.</p></div>
+  <figure><svg id="ray" viewBox="0 0 520 210" role="img" aria-label="A low lamp throws a long shadow across a shallow hole"></svg><figcaption><label for="rayA">Lamp angle <output id="rayO"></output></label><input type="range" id="rayA" min="5" max="60" value="14"></figcaption></figure></div>
+  <ol class="steps" id="steps"></ol></div></section>
+
+<section class="band green" id="tests"><div class="in">
+  <h2>Two low strips found every mark, with no false alarms</h2>
+  <p id="testnote"></p>
+  <div class="two"><div><h3>Light layouts, each at its best setting</h3><table id="b1"></table></div><div><h3>Damage found, by lamp angle (two strips)</h3><div class="bars" id="b2"></div></div></div>
+  <div class="facts" id="facts"></div></div></section>
+
+<section class="band" id="build"><div class="in">
+  <h2>What it takes to build one</h2>
+  <p>Prices are rough planning estimates, not quotes. Start with the light hood on a hand-pushed frame: it is the cheapest part, and it proves or kills the idea.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Choice</th><th>Why</th><th>Estimate (US$)</th></tr></thead><tbody id="bom"></tbody></table></div></div></section>
+
+<section class="band clay" id="limits"><div class="in">
+  <h2>What this simulator does not prove</h2>
+  <div class="two"><ul><li>The surface has 1 cm cells, so hairline cracks are not in it.</li><li>A dead-straight crack in line with both strips would throw little shadow. If real pitches show that, switch to four strips.</li><li>Grass stubble is a simple random texture. Real grass will cause more false alarms.</li><li>How well fill bonds and packs is an assumption. It needs trials on real clay.</li></ul>
+  <ul><li>The roller carries tens of kilograms. It tidies the surface and cannot replace a heavy pitch roller.</li><li>Bounce is worked out from surface slope only. Hardness, grass and spin are left out.</li><li>Match rules differ by competition. The groundstaff and umpires decide what may be repaired.</li></ul></div></div></section>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/core.js"></script>
+<script src="src/robot.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/results.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
