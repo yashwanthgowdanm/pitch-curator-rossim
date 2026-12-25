@@ -43,6 +43,10 @@ Read [docs/design-review.md](docs/design-review.md) for what changed from the fi
 | `tests/` | Engine tests |
 | `docs/` | Design review, build guide, publishing guide |
 
+## MATLAB version
+
+[`matlab/`](matlab/) holds the original MATLAB simulation of the pitch curator, with its report and result plots. It is separate from the simulator above and has [its own README](matlab/README.md).
+
 ## Run the tests
 
 ```

@@ -45,11 +45,11 @@ The simulation was validated over 3,500+ time steps with the following performan
 ### Visual Validation
 **1. Topography Analysis:**
 *(Before vs. After: demonstrating the complete removal of random defect clusters)*
-![Topography Results](images/topography_results.jpg)
+![Topography Results](Randomized%20Field%20Results.png)
 
 **2. Efficiency Metrics:**
 *(Real-time tracking of Roughness reduction and Energy consumption)*
-![Metrics Plot](images/metrics_plot.png)
+![Metrics Plot](System%20Performance.png)
 
 ---
 
@@ -57,11 +57,11 @@ The simulation was validated over 3,500+ time steps with the following performan
 1.  **Prerequisites:** Ensure you have MATLAB installed (R2020b or later recommended).
 2.  **Clone the Repo:**
     ```bash
-    git clone [https://github.com/your-username/autonomous-pitch-curator.git](https://github.com/your-username/autonomous-pitch-curator.git)
-    cd autonomous-pitch-curator
+    git clone https://github.com/yashwanthgowdanm/pitch-curator-rossim.git
+    cd pitch-curator-rossim/matlab
     ```
 3.  **Run the Simulation:**
-    * Open `PitchCurator_Final.m` in MATLAB.
+    * Open `Pitch_Curator.m` in MATLAB.
     * Run the script.
     * The simulation will generate:
         * A randomized pitch surface.
